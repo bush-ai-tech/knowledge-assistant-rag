@@ -1,0 +1,276 @@
+[
+  {
+    "question": "How many days of annual leave do I get per year?",
+    "answerable": true,
+    "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+    "page": 2,
+    "expect_any": [
+      "24"
+    ]
+  },
+  {
+    "question": "Can I carry over unused leave days to next year, and how many?",
+    "answerable": true,
+    "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+    "page": 2,
+    "expect_any": [
+      "10"
+    ]
+  },
+  {
+    "question": "What is the overtime rate on a Sunday?",
+    "answerable": true,
+    "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+    "page": 2,
+    "expect_any": [
+      "2 times",
+      "double",
+      "twice"
+    ]
+  },
+  {
+    "question": "When do I need a doctor's note for being off sick?",
+    "answerable": true,
+    "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+    "page": 3,
+    "expect_any": [
+      "2 consecutive days",
+      "more than 2",
+      "two"
+    ]
+  },
+  {
+    "question": "How long is paternity leave?",
+    "answerable": true,
+    "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+    "page": 3,
+    "expect_any": [
+      "14"
+    ]
+  },
+  {
+    "question": "Can new employees on probation work from home?",
+    "answerable": true,
+    "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+    "page": 4,
+    "expect_any": [
+      "not available",
+      "3 months",
+      "no"
+    ]
+  },
+  {
+    "question": "What PPE is required when working with hot asphalt?",
+    "answerable": true,
+    "document": "HSE-002_Site_Safety_Procedure.pdf",
+    "page": 1,
+    "expect_any": [
+      "gloves",
+      "face shield"
+    ]
+  },
+  {
+    "question": "How far before the work zone should warning signs go on a road with a 100 km/h limit?",
+    "answerable": true,
+    "document": "HSE-002_Site_Safety_Procedure.pdf",
+    "page": 2,
+    "expect_any": [
+      "200"
+    ]
+  },
+  {
+    "question": "Within what time must a near miss be written up?",
+    "answerable": true,
+    "document": "HSE-002_Site_Safety_Procedure.pdf",
+    "page": 3,
+    "expect_any": [
+      "24 hours"
+    ]
+  },
+  {
+    "question": "How many first aiders does a site with 60 workers need?",
+    "answerable": true,
+    "document": "HSE-002_Site_Safety_Procedure.pdf",
+    "page": 4,
+    "expect_any": [
+      "every 25",
+      "three",
+      "3 first aiders"
+    ]
+  },
+  {
+    "question": "How often are fire extinguishers serviced?",
+    "answerable": true,
+    "document": "HSE-002_Site_Safety_Procedure.pdf",
+    "page": 4,
+    "expect_any": [
+      "12 months",
+      "annually",
+      "every year"
+    ]
+  },
+  {
+    "question": "What temperature should bitumen be stored at?",
+    "answerable": true,
+    "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+    "page": 3,
+    "expect_any": [
+      "150"
+    ]
+  },
+  {
+    "question": "What does fault code E-205 mean and what should I do?",
+    "answerable": true,
+    "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+    "page": 5,
+    "expect_any": [
+      "baghouse"
+    ]
+  },
+  {
+    "question": "In what order do I start the asphalt plant equipment?",
+    "answerable": true,
+    "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+    "page": 2,
+    "expect_any": [
+      "exhaust fan"
+    ]
+  },
+  {
+    "question": "When should the mixer paddle tips be replaced?",
+    "answerable": true,
+    "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+    "page": 4,
+    "expect_any": [
+      "10 mm"
+    ]
+  },
+  {
+    "question": "What's the maximum mix temperature before a batch is rejected?",
+    "answerable": true,
+    "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+    "page": 3,
+    "expect_any": [
+      "185"
+    ]
+  },
+  {
+    "question": "What do I need before going inside the mixer for maintenance?",
+    "answerable": true,
+    "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+    "page": 6,
+    "expect_any": [
+      "padlock",
+      "permit"
+    ]
+  },
+  {
+    "question": "Who approves a purchase of KES 300,000?",
+    "answerable": true,
+    "document": "FIN-003_Procurement_and_Expenses_Procedure.pdf",
+    "page": 1,
+    "expect_any": [
+      "Finance Manager"
+    ]
+  },
+  {
+    "question": "How many quotations do I need for a purchase over 100,000 shillings?",
+    "answerable": true,
+    "document": "FIN-003_Procurement_and_Expenses_Procedure.pdf",
+    "page": 1,
+    "expect_any": [
+      "three",
+      "3 "
+    ]
+  },
+  {
+    "question": "What is the per diem for an overnight work trip?",
+    "answerable": true,
+    "document": "FIN-003_Procurement_and_Expenses_Procedure.pdf",
+    "page": 3,
+    "expect_any": [
+      "4,500",
+      "4500"
+    ]
+  },
+  {
+    "question": "When does the Mto Mdogo tender close?",
+    "answerable": true,
+    "document": "TND-2026-014_Tender_Access_Road_Rehabilitation.pdf",
+    "page": 1,
+    "expect_any": [
+      "15 January 2027"
+    ]
+  },
+  {
+    "question": "How much is the bid security and what form must it take?",
+    "answerable": true,
+    "document": "TND-2026-014_Tender_Access_Road_Rehabilitation.pdf",
+    "page": 2,
+    "expect_any": [
+      "2,000,000",
+      "2 million"
+    ]
+  },
+  {
+    "question": "What is the pass mark for the technical evaluation of the tender?",
+    "answerable": true,
+    "document": "TND-2026-014_Tender_Access_Road_Rehabilitation.pdf",
+    "page": 3,
+    "expect_any": [
+      "70"
+    ]
+  },
+  {
+    "question": "What are the liquidated damages for finishing the road late?",
+    "answerable": true,
+    "document": "TND-2026-014_Tender_Access_Road_Rehabilitation.pdf",
+    "page": 4,
+    "expect_any": [
+      "0.1 percent",
+      "0.1%"
+    ]
+  },
+  {
+    "question": "What is the company's policy on unpaid study leave?",
+    "answerable": false,
+    "document": null,
+    "page": null,
+    "expect_any": []
+  },
+  {
+    "question": "How much does one tonne of asphalt cost?",
+    "answerable": false,
+    "document": null,
+    "page": null,
+    "expect_any": []
+  },
+  {
+    "question": "Who is the current Managing Director of the company?",
+    "answerable": false,
+    "document": null,
+    "page": null,
+    "expect_any": []
+  },
+  {
+    "question": "What is the Wi-Fi password for the head office?",
+    "answerable": false,
+    "document": null,
+    "page": null,
+    "expect_any": []
+  },
+  {
+    "question": "What is the dress code for office staff on Fridays?",
+    "answerable": false,
+    "document": null,
+    "page": null,
+    "expect_any": []
+  },
+  {
+    "question": "What is the warranty period for the AB-160 burner?",
+    "answerable": false,
+    "document": null,
+    "page": null,
+    "expect_any": []
+  }
+]

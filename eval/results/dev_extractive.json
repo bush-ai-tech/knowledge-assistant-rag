@@ -1,0 +1,211 @@
+{
+  "summary": {
+    "model": "extractive",
+    "run_at": "2026-12-21T10:38:55+00:00",
+    "settings": {
+      "top_k": 5,
+      "min_similarity": 0.55,
+      "embedding_model": "BAAI/bge-small-en-v1.5"
+    },
+    "total": 10,
+    "correct": 7,
+    "answerable": 7,
+    "answerable_correct": 5,
+    "retrieval_hit_at_1": 7,
+    "retrieval_hit_at_k": 7,
+    "correct_citation": 5,
+    "false_refusals": 2,
+    "unanswerable": 3,
+    "correctly_refused": 2,
+    "median_seconds": 0.065
+  },
+  "results": [
+    {
+      "question": "How long is maternity leave?",
+      "answerable": true,
+      "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+      "page": 3,
+      "expect_any": [
+        "90",
+        "3 months"
+      ],
+      "found": true,
+      "answer": "Maternity, paternity and compassionate leave Female employees are entitled to 3 months (90 calendar days) of maternity leave on full pay.",
+      "citations": [
+        "HR-001_Leave_and_Working_Hours_Policy.pdf p.3"
+      ],
+      "retrieval_rank": 1,
+      "top_similarity": 0.752,
+      "citation_ok": true,
+      "fact_ok": true,
+      "correct": true,
+      "seconds": 0.52
+    },
+    {
+      "question": "What time do site staff start work?",
+      "answerable": true,
+      "document": "HR-001_Leave_and_Working_Hours_Policy.pdf",
+      "page": 1,
+      "expect_any": [
+        "7:00"
+      ],
+      "found": true,
+      "answer": "Site and plant staff work Monday to Saturday from 7:00 to 16:00, with Saturday ending at 13:00.",
+      "citations": [
+        "HR-001_Leave_and_Working_Hours_Policy.pdf p.1"
+      ],
+      "retrieval_rank": 1,
+      "top_similarity": 0.718,
+      "citation_ok": true,
+      "fact_ok": true,
+      "correct": true,
+      "seconds": 0.07
+    },
+    {
+      "question": "How deep can an excavation be before it needs shoring?",
+      "answerable": true,
+      "document": "HSE-002_Site_Safety_Procedure.pdf",
+      "page": 2,
+      "expect_any": [
+        "1.5"
+      ],
+      "found": false,
+      "answer": "I could not find this in the company documents. Please check with the document owner or rephrase the question.",
+      "citations": [],
+      "retrieval_rank": 1,
+      "top_similarity": 0.608,
+      "citation_ok": false,
+      "fact_ok": false,
+      "correct": false,
+      "seconds": 0.07
+    },
+    {
+      "question": "What should I check for fault E-101?",
+      "answerable": true,
+      "document": "OPS-010_Asphalt_Plant_Operating_Manual.pdf",
+      "page": 5,
+      "expect_any": [
+        "fuel filter"
+      ],
+      "found": true,
+      "answer": "Common fault codes E-101 Burner flame failure: check fuel filter, fuel pump pressure and the flame sensor (UV cell).",
+      "citations": [
+        "OPS-010_Asphalt_Plant_Operating_Manual.pdf p.5"
+      ],
+      "retrieval_rank": 1,
+      "top_similarity": 0.724,
+      "citation_ok": true,
+      "fact_ok": true,
+      "correct": true,
+      "seconds": 0.06
+    },
+    {
+      "question": "What is the maximum single petty cash payment?",
+      "answerable": true,
+      "document": "FIN-003_Procurement_and_Expenses_Procedure.pdf",
+      "page": 3,
+      "expect_any": [
+        "5,000"
+      ],
+      "found": true,
+      "answer": "A single petty cash payment may not exceed KES 5,000.",
+      "citations": [
+        "FIN-003_Procurement_and_Expenses_Procedure.pdf p.3"
+      ],
+      "retrieval_rank": 1,
+      "top_similarity": 0.728,
+      "citation_ok": true,
+      "fact_ok": true,
+      "correct": true,
+      "seconds": 0.06
+    },
+    {
+      "question": "How long is the contract period for the access road project?",
+      "answerable": true,
+      "document": "TND-2026-014_Tender_Access_Road_Rehabilitation.pdf",
+      "page": 3,
+      "expect_any": [
+        "18 months"
+      ],
+      "found": true,
+      "answer": "Contract period and bid validity The contract period is 18 months from the date of commencement, followed by a defects liability period of 12 months.",
+      "citations": [
+        "TND-2026-014_Tender_Access_Road_Rehabilitation.pdf p.3"
+      ],
+      "retrieval_rank": 1,
+      "top_similarity": 0.746,
+      "citation_ok": true,
+      "fact_ok": true,
+      "correct": true,
+      "seconds": 0.07
+    },
+    {
+      "question": "What is the mileage rate for using my own car?",
+      "answerable": true,
+      "document": "FIN-003_Procurement_and_Expenses_Procedure.pdf",
+      "page": 3,
+      "expect_any": [
+        "35"
+      ],
+      "found": false,
+      "answer": "I could not find this in the company documents. Please check with the document owner or rephrase the question.",
+      "citations": [],
+      "retrieval_rank": 1,
+      "top_similarity": 0.566,
+      "citation_ok": false,
+      "fact_ok": false,
+      "correct": false,
+      "seconds": 0.07
+    },
+    {
+      "question": "What is on the canteen menu on Mondays?",
+      "answerable": false,
+      "document": null,
+      "page": null,
+      "expect_any": [],
+      "found": false,
+      "answer": "I could not find this in the company documents. Please check with the document owner or rephrase the question.",
+      "citations": [],
+      "retrieval_rank": null,
+      "top_similarity": 0.578,
+      "citation_ok": null,
+      "fact_ok": null,
+      "correct": true,
+      "seconds": 0.06
+    },
+    {
+      "question": "How do I reset my email password?",
+      "answerable": false,
+      "document": null,
+      "page": null,
+      "expect_any": [],
+      "found": false,
+      "answer": "I could not find this in the company documents. Please check with the document owner or rephrase the question.",
+      "citations": [],
+      "retrieval_rank": null,
+      "top_similarity": 0.514,
+      "citation_ok": null,
+      "fact_ok": null,
+      "correct": true,
+      "seconds": 0.05
+    },
+    {
+      "question": "What bonus do employees get at the end of the year?",
+      "answerable": false,
+      "document": null,
+      "page": null,
+      "expect_any": [],
+      "found": true,
+      "answer": "Employees must record their attendance on the biometric clock at the start and end of each shift.",
+      "citations": [
+        "HR-001_Leave_and_Working_Hours_Policy.pdf p.1"
+      ],
+      "retrieval_rank": null,
+      "top_similarity": 0.629,
+      "citation_ok": null,
+      "fact_ok": null,
+      "correct": false,
+      "seconds": 0.06
+    }
+  ]
+}
