@@ -1,10 +1,18 @@
-# Company Knowledge Assistant (RAG)
+# Company knowledge assistant (RAG)
+
+[![Tests](https://github.com/bush-ai-tech/knowledge-assistant-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/bush-ai-tech/knowledge-assistant-rag/actions/workflows/tests.yml)
 
 Staff ask a question in plain language. The assistant answers **only** from the company's own PDFs
 (procedures, manuals, tender documents), shows the **document and page** behind every answer, and
-says so when the answer is not in the documents.
+is built to say so when the answer is not in the documents.
 
-**Stack:** Python 3.11+, FastAPI, PostgreSQL 16 + pgvector, PydanticAI, fastembed (local bge-small embeddings)
+**Built with:** Python 3.11+, FastAPI, PostgreSQL 16 + pgvector, PydanticAI, fastembed (local bge-small embeddings)
+
+**Result:** the search step found the correct page first for **24 of 24** answerable test questions. The complete
+assistant has only been scored in offline mode, without a language model: 22 of 30 correct, and it refused 2 of
+the 6 questions that the documents don't answer. See [Results](#results).
+
+![A staff question, the answer, and the manual page it came from](docs/answer_with_source.png)
 
 ```
 POST /ask  {"question": "What does fault code E-205 mean and what should I do?"}
@@ -22,20 +30,20 @@ POST /ask  {"question": "What does fault code E-205 mean and what should I do?"}
 
 ## How it works
 
-```
-PDF ──► page text ──► strip headers/footers ──► sentence-packed chunks (page kept) ──► bge-small embeddings
-                                                                                       │
-                                                         Postgres: chunks(content, page, vector(384), tsvector)
-                                                                                       │
-question ──► hybrid search: pgvector cosine  +  Postgres full-text  ──►  reciprocal rank fusion ──► top 5
-                                                                                       │
-            refusal gate: best similarity < MIN_SIMILARITY ──► "not found" (LLM is never called)
-                                                                                       │
-            PydanticAI agent ──► structured Answer {found, answer, sources: ["S1", ...]}
-                                   output validator: cited tags must exist; found=true needs a citation
-                                   (otherwise ModelRetry, the model must fix it)
-                                                                                       │
-            tags mapped back to document + page ──► response, logged to query_log
+```mermaid
+flowchart TD
+    subgraph Ingest
+        P[PDF] --> T[Page text,<br/>headers and footers removed] --> C[Chunks that never<br/>cross a page] --> E[bge-small embeddings]
+    end
+    E --> DB[(PostgreSQL + pgvector<br/>text, page, vector)]
+    Q[Question] --> S[Hybrid search:<br/>vector + full text, top 5]
+    DB --> S
+    S --> G{Similar enough?}
+    G -->|no| N[Not found.<br/>The model is never called]
+    G -->|yes| A[PydanticAI agent:<br/>structured answer with source tags]
+    A --> V{Do the cited<br/>sources exist?}
+    V -->|no, try again| A
+    V -->|yes| R[Answer with<br/>document and page]
 ```
 
 Design choices worth noting:
@@ -75,10 +83,10 @@ Full per-question output: [`eval/results/test_extractive.md`](eval/results/test_
 
 What this shows: retrieval is solid (the right page was the top hit for every answerable question).
 The offline answerer is a keyword baseline: it cannot reason ("60 workers at 1 first aider per 25") and
-it refuses only clearly off-topic questions. Refusing in-domain near-misses is the LLM's job, so the
-headline number for the full system comes from the LLM run below.
+it refuses only clearly off-topic questions. Refusing in-domain near-misses is the LLM's job. **The full
+system with an LLM has not been scored yet**, so there is no accuracy figure for it here.
 
-Run the full system with an LLM:
+To score the full system with an LLM (needs an API key):
 
 ```bash
 python -m eval.run_eval --set test --model anthropic:claude-sonnet-5-5   # or openai:gpt-4.1-mini, etc.
@@ -92,7 +100,8 @@ Results are written to `eval/results/test_<model>.md` and `.json`.
 docker compose up -d db                       # Postgres 16 + pgvector
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env                          # set ANSWER_MODEL and your API key
+cp .env.example .env                          # set ANSWER_MODEL: "extractive" needs no API key,
+                                              # or a model name plus its API key
 
 python scripts/make_sample_docs.py sample_docs   # (PDFs are already included)
 python -m app.ingest sample_docs                 # downloads the embedding model on first run (~30 MB)
@@ -136,3 +145,10 @@ phone numbers are invented. Regenerate or edit them in `scripts/make_sample_docs
 * Scanned PDFs need OCR first (the ingester rejects files with no text layer).
 * Tables are read as plain text; a layout-aware parser would help for tender BoQs.
 * Add access control per document group, and Langfuse/Logfire tracing of each answer.
+
+## About
+
+Built by Eng. Bush Orina Mongare, an AI agent engineer in Nairobi. I build agents that do the work and ask a
+human before anything risky. [Portfolio](https://visionary-brioche-332e7e.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/eng-bush-mong%E2%80%99are-a66a90216/)
+
+Released under the [MIT License](LICENSE).
